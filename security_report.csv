@@ -1,0 +1,5 @@
+source_ip,failed_attempts,successful_attempts,unique_usernames_targeted,max_failures_in_5_minutes,alert_category,risk_score,risk_level,reason
+203.0.113.10,10,0,4,10,Possible password spraying,25,HIGH,4 accounts targeted; 10 failures within 5 minutes; high total failure volume
+198.51.100.22,5,1,1,5,Rapid repeated login failures,10,MEDIUM,5 failures within 5 minutes
+192.0.2.15,2,1,1,2,Normal or low-volume activity,2,LOW,no strong suspicious pattern detected
+192.0.2.30,0,1,1,0,Normal or low-volume activity,0,LOW,no strong suspicious pattern detected
