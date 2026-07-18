@@ -1,20 +1,8 @@
-## Author
-
-Harsh Bhavsar
-
-Software Development | DevSecOps | Information Security | AI
-
-This project was developed as part of my practical learning and professional portfolio.
-
-## Project Status
-
-Actively maintained and developed as a portfolio project.
-
 # AuthWatch
 
-AuthWatch is a beginner-friendly Python security automation project that analyses authentication logs and identifies suspicious login behaviour.
+AuthWatch is a Python-based authentication log triage tool that identifies suspicious login behaviour and converts raw login events into a clear, risk-ranked security report.
 
-The project demonstrates how raw login events can be converted into a clear, risk-ranked report that helps a security analyst decide what should be investigated first.
+The project demonstrates how simple automation can help reduce repetitive manual review and support faster investigation of potentially suspicious authentication activity.
 
 ## Problem
 
@@ -56,7 +44,7 @@ The final output is written to a CSV report and sorted from the highest-risk IP 
 
 AuthWatch uses simple and explainable detection rules.
 
-### Possible password spraying
+### Possible Password Spraying
 
 This alert is triggered when:
 
@@ -66,10 +54,10 @@ This alert is triggered when:
 Example:
 
 ```text
-One IP tries to access Alice, Bob, Charlie, and David within a few minutes.
+One IP attempts to access Alice, Bob, Charlie, and David within a short period.
 ```
 
-### Rapid repeated login failures
+### Rapid Repeated Login Failures
 
 This alert is triggered when:
 
@@ -79,17 +67,17 @@ This alert is triggered when:
 Example:
 
 ```text
-One IP repeatedly tries to access the same user account.
+One IP repeatedly attempts to access the same user account.
 ```
 
-### Repeated login failures
+### Repeated Login Failures
 
 This alert is triggered when:
 
 - at least three failed login attempts are detected
 - the activity does not meet the stronger rapid-attack conditions
 
-### Normal or low-volume activity
+### Normal or Low-Volume Activity
 
 This category is used when no strong suspicious pattern is detected.
 
@@ -126,16 +114,17 @@ Top findings:
 ## Project Structure
 
 ```text
-authwatch_project/
+AuthWatch/
 ├── auth_log_analyser.py
 ├── sample_auth_logs.csv
 ├── security_report.csv
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ## Input Format
 
-The input CSV file must contain these columns:
+The input CSV file must contain the following columns:
 
 ```text
 timestamp
@@ -164,7 +153,7 @@ SUCCESS
 
 Make sure Python 3 is installed.
 
-Open the project folder in PyCharm or another code editor.
+Open the project folder in PyCharm, VS Code, or another code editor.
 
 Run:
 
@@ -206,7 +195,7 @@ The generated `security_report.csv` contains:
 - risk level
 - reason for the result
 
-This makes it easier to review suspicious login activity in a structured format.
+The report is sorted by risk score so that the most suspicious activity appears first.
 
 ## What I Learned
 
@@ -219,7 +208,7 @@ This project helped me understand how to:
 - create simple and explainable risk scoring
 - generate structured security reports
 - think about automation from a SOC analyst perspective
-- separate normal activity from suspicious patterns
+- distinguish normal login activity from suspicious patterns
 
 ## Limitations
 
@@ -236,7 +225,7 @@ It does not currently include:
 - false-positive tuning
 - database storage
 - dashboards or visualisations
-- connection to a SIEM platform
+- SIEM integration
 - automated blocking
 - automated incident response
 
@@ -258,6 +247,18 @@ Possible next steps include:
 - connecting the tool to live authentication logs
 - integrating the detection logic with a SIEM platform
 - sending alerts for high-risk findings
+
+## Author
+
+**Harsh Bhavsar**
+
+Software Development | DevSecOps | Information Security | AI
+
+This project was developed as part of my practical learning and professional portfolio.
+
+## Project Status
+
+Actively maintained and developed as a portfolio project.
 
 ## Disclaimer
 
